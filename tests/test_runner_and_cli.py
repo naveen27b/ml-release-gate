@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from ml_release_gate import GateStatus, LineageLedger
-from examples.multi_site_benchmark_demo import run_demo
+from ml_release_gate.demo import run_demo
 
 
 def test_end_to_end_multisite_demo_pass_and_block_decisions(tmp_path: Path) -> None:

@@ -11,11 +11,7 @@ from ml_release_gate.lineage import LineageLedger
 
 
 def _cmd_demo(args: argparse.Namespace) -> int:
-    # Import demo runner lazily so core package stays lightweight
-    repo_root = Path(__file__).resolve().parents[2]
-    if str(repo_root) not in sys.path:
-        sys.path.insert(0, str(repo_root))
-    from examples.multi_site_benchmark_demo import run_demo
+    from ml_release_gate.demo import run_demo
 
     decisions = run_demo(args.ledger_path, args.out_dir)
     for dec in decisions:
